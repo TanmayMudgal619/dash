@@ -15,7 +15,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("tab"):
 		GameManager.currentWeapon = (GameManager.currentWeapon + 1) % 3
-		weapon_arrow.global_position.x = (75 * GameManager.currentWeapon) + 75
+		weapon_arrow.global_position.x = (100 * GameManager.currentWeapon) + 86
 
 func change_score(x: int):
 	GameManager.score += x

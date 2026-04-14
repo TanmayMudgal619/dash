@@ -8,8 +8,8 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4q1e0"]
 size = Vector2(10, 12)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_boo2g"]
-size = Vector2(152, 21)
+[sub_resource type="CircleShape2D" id="CircleShape2D_o0hry"]
+radius = 61.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_o0hry"]
 atlas = ExtResource("3_o0hry")
@@ -136,16 +136,15 @@ collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=235955584]
 position = Vector2(0, 1.5)
-shape = SubResource("RectangleShape2D_boo2g")
+shape = SubResource("CircleShape2D_o0hry")
 
 [node name="Timer" type="Timer" parent="." unique_id=1499008353]
 wait_time = 0.5
 
 [node name="sprite" type="AnimatedSprite2D" parent="." unique_id=1946035880]
 sprite_frames = SubResource("SpriteFrames_t5vyh")
-animation = &"birth"
+animation = &"idle"
 autoplay = "idle"
-frame_progress = 0.89878863
 
 [node name="left_ray" type="RayCast2D" parent="." unique_id=1824145350]
 position = Vector2(0, 6)

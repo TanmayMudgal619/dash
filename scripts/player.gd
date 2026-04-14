@@ -10,6 +10,11 @@ var is_attacking = false
 
 
 func _physics_process(delta: float) -> void:
+	
+	var x = sprite.global_position.x
+	var y = sprite.global_position.y
+
+	
 	if Input.is_action_just_pressed("attack"):
 		if GameManager.attack(global_position, sprite, !sprite.flip_h):
 			is_attacking = true
