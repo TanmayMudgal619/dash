@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://jimm0xuc38n4"]
+
+[ext_resource type="Texture2D" uid="uid://k00e3du4oyoa" path="res://assets/sprites/tornado_wobbly.png" id="1_shahy"]
+[ext_resource type="PackedScene" uid="uid://1vbffmsvvst5" path="res://scenes/killzone.tscn" id="2_3gxx4"]
+[ext_resource type="Script" uid="uid://b7pb2h3qf8xxu" path="res://scripts/tornado.gd" id="2_vctls"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vctls"]
+atlas = ExtResource("1_shahy")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2nlrq"]
+atlas = ExtResource("1_shahy")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yxxy5"]
+atlas = ExtResource("1_shahy")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mdjqp"]
+atlas = ExtResource("1_shahy")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2nqqh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vctls")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2nlrq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yxxy5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mdjqp")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3gxx4"]
+radius = 7.0
+
+[node name="tornado" type="AnimatedSprite2D" unique_id=293252472]
+sprite_frames = SubResource("SpriteFrames_2nqqh")
+frame = 2
+frame_progress = 0.0012838042
+script = ExtResource("2_vctls")
+
+[node name="killzone" parent="." unique_id=1007937086 instance=ExtResource("2_3gxx4")]
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killzone" unique_id=356631823]
+shape = SubResource("CircleShape2D_3gxx4")
+
+[connection signal="body_entered" from="killzone" to="." method="_on_killzone_body_entered"]
+[connection signal="body_entered" from="killzone" to="killzone" method="_on_body_entered"]

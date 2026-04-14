@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://cnt6k6ofwkeus"]
+
+[ext_resource type="Texture2D" uid="uid://cnx8a4xpibqdx" path="res://assets/sprites/Magic Orb.png" id="1_5uslt"]
+[ext_resource type="Script" uid="uid://d02jpjcelbk4c" path="res://scripts/bat_attack.gd" id="2_5uslt"]
+[ext_resource type="PackedScene" uid="uid://1vbffmsvvst5" path="res://scenes/killzone.tscn" id="2_124i2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y0fvd"]
+atlas = ExtResource("1_5uslt")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2skf3"]
+atlas = ExtResource("1_5uslt")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uawjg"]
+atlas = ExtResource("1_5uslt")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uekc8"]
+atlas = ExtResource("1_5uslt")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4sm20"]
+atlas = ExtResource("1_5uslt")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8k1ak"]
+atlas = ExtResource("1_5uslt")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jq10k"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y0fvd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2skf3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uawjg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uekc8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4sm20")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8k1ak")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5uslt"]
+radius = 8.514693
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" unique_id=1599680015]
+sprite_frames = SubResource("SpriteFrames_jq10k")
+autoplay = "default"
+frame_progress = 0.033304874
+script = ExtResource("2_5uslt")
+
+[node name="killzone" parent="." unique_id=1007937086 instance=ExtResource("2_124i2")]
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killzone" unique_id=571233325]
+shape = SubResource("CircleShape2D_5uslt")
+
+[connection signal="body_entered" from="killzone" to="." method="_on_killzone_body_entered"]
+[connection signal="body_entered" from="killzone" to="killzone" method="_on_body_entered"]

@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://0wbj20j0qcd7"]
+
+[ext_resource type="Texture2D" uid="uid://c7d1fj3usie7q" path="res://assets/sprites/fruit.png" id="1_mmrwa"]
+[ext_resource type="Script" uid="uid://qu181xoeh27u" path="res://scripts/power_ups.gd" id="1_oxabv"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_oxabv"]
+radius = 5.0990195
+
+[node name="power_ups" type="Area2D" unique_id=1867993925]
+collision_mask = 2
+script = ExtResource("1_oxabv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=734786384]
+position = Vector2(0, 1)
+shape = SubResource("CircleShape2D_oxabv")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=988059424]
+texture = ExtResource("1_mmrwa")
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 17)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

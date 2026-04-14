@@ -1,0 +1,16 @@
+extends AnimatedSprite2D
+
+
+@export var speed: float = 100
+var remaining_power = 1
+var direction: Vector2
+
+func _process(delta):
+	position += direction * speed * delta
+
+
+func _on_killzone_body_entered(body: Node2D) -> void:
+	if body.name == "Player" or remaining_power <= 0.3:
+		queue_free()
+	remaining_power -= 0.2
+	scale = Vector2(remaining_power, remaining_power)

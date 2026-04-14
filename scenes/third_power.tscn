@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://o1b2r5xqyvbs"]
+
+[ext_resource type="Script" uid="uid://j38qmldmbwxu" path="res://scripts/power.gd" id="1_4h0d5"]
+[ext_resource type="Texture2D" uid="uid://jucr1pygg0dd" path="res://assets/sprites/Darkness Orb.png" id="2_4h0d5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p65nq"]
+atlas = ExtResource("2_4h0d5")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_73fvx"]
+atlas = ExtResource("2_4h0d5")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2m8u0"]
+atlas = ExtResource("2_4h0d5")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vyj4j"]
+atlas = ExtResource("2_4h0d5")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0h63m"]
+atlas = ExtResource("2_4h0d5")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_so0my"]
+atlas = ExtResource("2_4h0d5")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jsyf2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p65nq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_73fvx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2m8u0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vyj4j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0h63m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_so0my")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4h0d5"]
+radius = 21.023794
+
+[node name="Area2D" type="Area2D" unique_id=84581908]
+scale = Vector2(0.4, 0.4)
+collision_layer = 0
+collision_mask = 8
+script = ExtResource("1_4h0d5")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=297878460]
+position = Vector2(7.5, 0)
+scale = Vector2(2.5, 2.5)
+sprite_frames = SubResource("SpriteFrames_jsyf2")
+autoplay = "default"
+frame = 5
+frame_progress = 0.062149312
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1508497225]
+position = Vector2(7.4999995, 1.1920929e-07)
+shape = SubResource("CircleShape2D_4h0d5")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

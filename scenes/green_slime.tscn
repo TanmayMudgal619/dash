@@ -1,0 +1,131 @@
+[gd_scene format=3 uid="uid://crx52hsxvg42r"]
+
+[ext_resource type="Script" uid="uid://mktyfw38jlk" path="res://scripts/slime.gd" id="1_0pvn7"]
+[ext_resource type="Script" uid="uid://qxhnd8si1btb" path="res://scripts/killzone.gd" id="2_0pvn7"]
+[ext_resource type="Texture2D" uid="uid://bgntamenkdkye" path="res://assets/sprites/slime_green1-sheet.png" id="3_0pvn7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4q1e0"]
+size = Vector2(10, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_boo2g"]
+size = Vector2(152, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4q1e0"]
+atlas = ExtResource("3_0pvn7")
+region = Rect2(96, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_boo2g"]
+atlas = ExtResource("3_0pvn7")
+region = Rect2(120, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kq38r"]
+atlas = ExtResource("3_0pvn7")
+region = Rect2(144, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_io87k"]
+atlas = ExtResource("3_0pvn7")
+region = Rect2(168, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4q1p6"]
+atlas = ExtResource("3_0pvn7")
+region = Rect2(192, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vl2pm"]
+atlas = ExtResource("3_0pvn7")
+region = Rect2(216, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5q800"]
+atlas = ExtResource("3_0pvn7")
+region = Rect2(240, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_35rgu"]
+atlas = ExtResource("3_0pvn7")
+region = Rect2(264, 0, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_t5vyh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4q1e0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_boo2g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kq38r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_io87k")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4q1p6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vl2pm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5q800")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_35rgu")
+}],
+"loop": true,
+"name": &"rage",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0pvn7"]
+size = Vector2(10, 12)
+
+[node name="Node" type="CharacterBody2D" unique_id=1932208637 groups=["enemy"]]
+collision_layer = 8
+collision_mask = 3
+script = ExtResource("1_0pvn7")
+
+[node name="body" type="Area2D" parent="." unique_id=1045366697]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("2_0pvn7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="body" unique_id=2037525709]
+position = Vector2(0, 6)
+shape = SubResource("RectangleShape2D_4q1e0")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=994694994]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=235955584]
+position = Vector2(0, 1.5)
+shape = SubResource("RectangleShape2D_boo2g")
+
+[node name="Timer" type="Timer" parent="." unique_id=1499008353]
+wait_time = 0.5
+
+[node name="sprite" type="AnimatedSprite2D" parent="." unique_id=1946035880]
+sprite_frames = SubResource("SpriteFrames_t5vyh")
+animation = &"idle"
+autoplay = "idle"
+frame = 3
+frame_progress = 0.89782804
+
+[node name="left_ray" type="RayCast2D" parent="." unique_id=1824145350]
+position = Vector2(0, 6)
+target_position = Vector2(-10, 0)
+
+[node name="right_ray" type="RayCast2D" parent="." unique_id=665183038]
+position = Vector2(0, 6)
+target_position = Vector2(10, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=85538347]
+position = Vector2(0, 6)
+shape = SubResource("RectangleShape2D_0pvn7")
+
+[connection signal="body_entered" from="body" to="body" method="_on_body_entered"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

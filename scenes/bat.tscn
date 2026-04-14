@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://qgf8ye6uvk70"]
+
+[ext_resource type="Script" uid="uid://mktyfw38jlk" path="res://scripts/slime.gd" id="1_48wkk"]
+[ext_resource type="Texture2D" uid="uid://m66x3jqsmfpg" path="res://assets/sprites/32x32-bat-sprite.png" id="1_uhqni"]
+[ext_resource type="Script" uid="uid://qxhnd8si1btb" path="res://scripts/killzone.gd" id="2_cnldk"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5fn3r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_48wkk"]
+size = Vector2(183, 109)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cnldk"]
+atlas = ExtResource("1_uhqni")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_48wkk"]
+atlas = ExtResource("1_uhqni")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ss3tx"]
+atlas = ExtResource("1_uhqni")
+region = Rect2(96, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lv0ya"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cnldk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_48wkk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ss3tx")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cnldk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_48wkk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ss3tx")
+}],
+"loop": true,
+"name": &"rage",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_48wkk"]
+
+[node name="Node" type="CharacterBody2D" unique_id=439252730]
+collision_layer = 8
+collision_mask = 3
+script = ExtResource("1_48wkk")
+
+[node name="body" type="Area2D" parent="." unique_id=109029501]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("2_cnldk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="body" unique_id=861693394]
+position = Vector2(0, -3)
+shape = SubResource("CircleShape2D_5fn3r")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=965376752]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=552176761]
+position = Vector2(0.5, -1.5)
+shape = SubResource("RectangleShape2D_48wkk")
+
+[node name="Timer" type="Timer" parent="." unique_id=1863861967]
+
+[node name="sprite" type="AnimatedSprite2D" parent="." unique_id=73283093]
+sprite_frames = SubResource("SpriteFrames_lv0ya")
+animation = &"rage"
+autoplay = "idle"
+
+[node name="left_ray" type="RayCast2D" parent="." unique_id=1623934144]
+target_position = Vector2(-10, 0)
+
+[node name="right_ray" type="RayCast2D" parent="." unique_id=16744917]
+target_position = Vector2(13, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1726802899]
+position = Vector2(0, -3)
+shape = SubResource("CircleShape2D_48wkk")
+
+[connection signal="body_entered" from="body" to="body" method="_on_body_entered"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
