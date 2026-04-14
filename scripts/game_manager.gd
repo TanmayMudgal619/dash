@@ -29,6 +29,10 @@ func restart():
 	init()
 	get_tree().reload_current_scene()
 
+func end():
+	await get_tree().create_timer(5.0).timeout
+	restart()
+
 
 func death(player: Node2D) -> bool:
 	if player.name == "Player":

@@ -21,7 +21,8 @@ GameManager="*uid://mmn2hi5e2bml"
 
 [display]
 
-window/size/mode=4
+window/size/viewport_width=1600
+window/size/viewport_height=1200
 
 [global_group]
 
