@@ -818,7 +818,7 @@ theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.25882354)
 theme_override_fonts/font = ExtResource("7_u5sy4")
 theme_override_font_sizes/font_size = 8
-text = "Mov`e with WSAD
+text = "Move with WSAD
 Jump with SPACE
 Attack with E
 Switch attack with TAB
