@@ -45,6 +45,7 @@ radius = 7.0
 
 [node name="tornado" type="AnimatedSprite2D" unique_id=293252472]
 sprite_frames = SubResource("SpriteFrames_2nqqh")
+autoplay = "default"
 frame = 2
 frame_progress = 0.0012838042
 script = ExtResource("2_vctls")

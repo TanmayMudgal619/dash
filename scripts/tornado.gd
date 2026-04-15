@@ -12,5 +12,5 @@ func _process(delta):
 func _on_killzone_body_entered(body: Node2D) -> void:
 	if body.name == "Player" or remaining_power <= 0.3:
 		queue_free()
-	remaining_power -= 0.2
+	remaining_power -= 0.05
 	scale = Vector2(remaining_power, remaining_power)

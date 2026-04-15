@@ -2,7 +2,10 @@
 
 [ext_resource type="Script" uid="uid://j38qmldmbwxu" path="res://scripts/power.gd" id="1_0r28a"]
 [ext_resource type="Texture2D" uid="uid://dsdsklo07kq35" path="res://assets/sprites/Light Bolt.png" id="2_0r28a"]
-[ext_resource type="Texture2D" uid="uid://bkp6ivk4wbpm3" path="res://assets/simple_light.tres" id="3_qq4i0"]
+[ext_resource type="Shader" uid="uid://c11g4ef6j1s55" path="res://shaders/attack.gdshader" id="2_qq4i0"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lgq38"]
+shader = ExtResource("2_qq4i0")
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qq4i0"]
 atlas = ExtResource("2_0r28a")
@@ -64,6 +67,7 @@ collision_mask = 8
 script = ExtResource("1_0r28a")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=297878460]
+material = SubResource("ShaderMaterial_lgq38")
 scale = Vector2(2.5, 2.5)
 sprite_frames = SubResource("SpriteFrames_jsyf2")
 autoplay = "default"
@@ -74,9 +78,5 @@ frame_progress = 0.22071108
 position = Vector2(1.0000017, 0.5000012)
 scale = Vector2(0.9999997, 0.9999997)
 shape = SubResource("RectangleShape2D_a16ju")
-
-[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1902283454]
-texture = ExtResource("3_qq4i0")
-texture_scale = 0.4
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

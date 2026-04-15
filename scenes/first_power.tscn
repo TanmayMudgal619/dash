@@ -2,7 +2,10 @@
 
 [ext_resource type="Script" uid="uid://j38qmldmbwxu" path="res://scripts/power.gd" id="1_5yqvy"]
 [ext_resource type="Texture2D" uid="uid://dqelx12hjrkij" path="res://assets/sprites/icicle_0.png" id="1_jrote"]
-[ext_resource type="Texture2D" uid="uid://bkp6ivk4wbpm3" path="res://assets/simple_light.tres" id="3_756op"]
+[ext_resource type="Shader" uid="uid://c11g4ef6j1s55" path="res://shaders/attack.gdshader" id="2_756op"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3wylf"]
+shader = ExtResource("2_756op")
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5yqvy"]
 atlas = ExtResource("1_jrote")
@@ -78,18 +81,14 @@ collision_mask = 8
 script = ExtResource("1_5yqvy")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=297878460]
+material = SubResource("ShaderMaterial_3wylf")
 sprite_frames = SubResource("SpriteFrames_jsyf2")
 autoplay = "default"
-frame = 6
-frame_progress = 0.73852617
+frame = 2
+frame_progress = 0.19282104
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1508497225]
 position = Vector2(6.5, 1.5)
 shape = SubResource("RectangleShape2D_a16ju")
-
-[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1474377965]
-position = Vector2(5, 0)
-texture = ExtResource("3_756op")
-texture_scale = 0.4
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,9 +1,12 @@
 [gd_scene format=3 uid="uid://bak4qdynn0hqn"]
 
 [ext_resource type="Script" uid="uid://jk1bjpr421io" path="res://scripts/fireball.gd" id="1_1gl40"]
+[ext_resource type="Shader" uid="uid://c11g4ef6j1s55" path="res://shaders/attack.gdshader" id="1_7kba2"]
 [ext_resource type="Texture2D" uid="uid://cfxmt1tdofqpw" path="res://assets/sprites/fireball_0.png" id="1_cb14k"]
 [ext_resource type="PackedScene" uid="uid://1vbffmsvvst5" path="res://scenes/killzone.tscn" id="2_1gl40"]
-[ext_resource type="Texture2D" uid="uid://bkp6ivk4wbpm3" path="res://assets/simple_light.tres" id="4_7kba2"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_43lgj"]
+shader = ExtResource("1_7kba2")
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7kba2"]
 atlas = ExtResource("1_cb14k")
@@ -73,6 +76,7 @@ animations = [{
 size = Vector2(34, 12)
 
 [node name="fireball" type="AnimatedSprite2D" unique_id=2087691786]
+material = SubResource("ShaderMaterial_43lgj")
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_7kba2")
 autoplay = "default"
@@ -84,10 +88,6 @@ collision_mask = 3
 [node name="CollisionShape2D" type="CollisionShape2D" parent="killzone" unique_id=1680274175]
 position = Vector2(12, 0)
 shape = SubResource("RectangleShape2D_tyqc2")
-
-[node name="PointLight2D" type="PointLight2D" parent="." unique_id=2116257380]
-texture = ExtResource("4_7kba2")
-texture_scale = 0.4
 
 [connection signal="body_entered" from="killzone" to="." method="_on_killzone_body_entered"]
 [connection signal="body_entered" from="killzone" to="killzone" method="_on_body_entered"]
